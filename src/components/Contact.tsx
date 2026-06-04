@@ -50,9 +50,6 @@ const Contact = () => {
             <h4>Education</h4>
             <p>MCA — North Maharashtra University (CGPA: 8.59)</p>
             <p>BCA — North Maharashtra University (CGPA: 9.01)</p>
-            <h4>Certificates</h4>
-            <p>Unity Certified Associate: Programmer (2026)</p>
-            <p>Certified Java Fullstack Developer — QSpiders (2024)</p>
           </div>
           <div className="contact-box">
             <h2>

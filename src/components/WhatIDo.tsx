@@ -148,6 +148,47 @@ const WhatIDo = () => {
               <div className="what-arrow"></div>
             </div>
           </div>
+          <div
+            className="what-content what-noTouch"
+            ref={(el) => setRef(el, 2)}
+          >
+            <div className="what-border1">
+              <svg height="100%">
+                <line
+                  x1="0"
+                  y1="100%"
+                  x2="100%"
+                  y2="100%"
+                  stroke="white"
+                  strokeWidth="2"
+                  strokeDasharray="6,6"
+                />
+              </svg>
+            </div>
+            <div className="what-corner"></div>
+            <div className="what-content-in">
+              <h3>AI DEVELOPMENT</h3>
+              <h4>Agentic & Generative AI Systems</h4>
+              <p>
+                Building AI-powered products with agentic workflows, autonomous
+                tool-using agents, and generative AI. Integrating LLMs into
+                real applications with retrieval, prompt engineering, and
+                multi-agent orchestration.
+              </p>
+              <h5>Skillset & tools</h5>
+              <div className="what-content-flex">
+                <div className="what-tags">Agentic AI</div>
+                <div className="what-tags">Generative AI</div>
+                <div className="what-tags">LLM Integration</div>
+                <div className="what-tags">Autonomous Agents</div>
+                <div className="what-tags">Prompt Engineering</div>
+                <div className="what-tags">RAG</div>
+                <div className="what-tags">Multi-Agent Orchestration</div>
+                <div className="what-tags">Python</div>
+              </div>
+              <div className="what-arrow"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

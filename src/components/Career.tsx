@@ -15,6 +15,21 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
+                <h4>Game Developer / AI Developer</h4>
+                <h5>Funcell Games</h5>
+              </div>
+              <h3>2026 – Present</h3>
+            </div>
+            <p>
+              Building mobile games in Unity and AI-powered products — designing
+              agentic AI workflows, integrating generative AI and LLMs, and
+              shipping production gameplay systems alongside autonomous,
+              tool-using agents.
+            </p>
+          </div>
+          <div className="career-info-box">
+            <div className="career-info-in">
+              <div className="career-role">
                 <h4>Software Development Intern</h4>
                 <h5>MiniOrange Pvt Ltd, Pune</h5>
               </div>
