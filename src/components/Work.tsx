@@ -1,54 +1,47 @@
-import { useState, useCallback } from "react";
+import { useRef } from "react";
 import "./styles/Work.css";
-import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { MdArrowBack, MdArrowForward, MdArrowOutward } from "react-icons/md";
 
 const projects = [
   {
     title: "Match 3 Saga",
     category: "Mobile Puzzle Game",
-    tools: "Unity, C#, ScriptableObjects, Event-Driven Architecture",
     image: "/images/match3saga.jpg",
+    tags: ["Unity", "C#", "ScriptableObjects", "Event-Driven"],
+    link: "https://deveshdusane.itch.io",
+    grad: "linear-gradient(160deg, #f97316, #ef4444)",
+    accent: "#fb923c",
   },
   {
     title: "Mini Golf",
     category: "3D Mobile Game",
-    tools: "Unity, C#, Physics, Rigidbody Collision",
     image: "/images/minigolf.png",
+    tags: ["Unity", "C#", "Physics", "Rigidbody"],
+    link: "https://deveshdusane.itch.io",
+    grad: "linear-gradient(160deg, #22c55e, #0d9488)",
+    accent: "#34d399",
   },
   {
     title: "Connect Balls",
     category: "Mobile Puzzle Game",
-    tools: "Unity, C#, Touch Input, ScriptableObjects",
     image: "/images/connectballs.png",
+    tags: ["Unity", "C#", "Touch Input", "ScriptableObjects"],
+    link: "https://deveshdusane.itch.io",
+    grad: "linear-gradient(160deg, #6366f1, #a855f7)",
+    accent: "#a78bfa",
   },
 ];
 
 const Work = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  const goToSlide = useCallback(
-    (index: number) => {
-      if (isAnimating) return;
-      setIsAnimating(true);
-      setCurrentIndex(index);
-      setTimeout(() => setIsAnimating(false), 500);
-    },
-    [isAnimating]
-  );
-
-  const goToPrev = useCallback(() => {
-    const newIndex =
-      currentIndex === 0 ? projects.length - 1 : currentIndex - 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
-
-  const goToNext = useCallback(() => {
-    const newIndex =
-      currentIndex === projects.length - 1 ? 0 : currentIndex + 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
+  const scroll = (dir: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>(".work-card");
+    const step = card ? card.offsetWidth + 28 : 360;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
 
   return (
     <div className="work-section" id="work">
@@ -57,71 +50,60 @@ const Work = () => {
           My <span>Work</span>
         </h2>
 
-        <div className="carousel-wrapper">
-          {/* Navigation Arrows */}
+        <div className="work-strip-wrap">
+          <span className="work-watermark">PROJECTS</span>
+
           <button
-            className="carousel-arrow carousel-arrow-left"
-            onClick={goToPrev}
-            aria-label="Previous project"
+            className="work-nav work-nav-left"
+            onClick={() => scroll(-1)}
+            aria-label="Scroll left"
             data-cursor="disable"
           >
             <MdArrowBack />
           </button>
           <button
-            className="carousel-arrow carousel-arrow-right"
-            onClick={goToNext}
-            aria-label="Next project"
+            className="work-nav work-nav-right"
+            onClick={() => scroll(1)}
+            aria-label="Scroll right"
             data-cursor="disable"
           >
             <MdArrowForward />
           </button>
 
-          {/* Slides */}
-          <div className="carousel-track-container">
-            <div
-              className="carousel-track"
-              style={{
-                transform: `translateX(-${currentIndex * 100}%)`,
-              }}
-            >
-              {projects.map((project, index) => (
-                <div className="carousel-slide" key={index}>
-                  <div className="carousel-content">
-                    <div className="carousel-info">
-                      <div className="carousel-number">
-                        <h3>0{index + 1}</h3>
-                      </div>
-                      <div className="carousel-details">
-                        <h4>{project.title}</h4>
-                        <p className="carousel-category">
-                          {project.category}
-                        </p>
-                        <div className="carousel-tools">
-                          <span className="tools-label">Tools & Features</span>
-                          <p>{project.tools}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="carousel-image-wrapper">
-                      <WorkImage image={project.image} alt={project.title} />
-                    </div>
+          <div className="work-scroll" ref={scrollRef}>
+            {projects.map((p, i) => (
+              <article
+                className="work-card"
+                key={i}
+                style={{
+                  ["--accent" as string]: p.accent,
+                  ["--grad" as string]: p.grad,
+                }}
+              >
+                <div className="work-card-top">
+                  <span className="work-card-cat">{p.category}</span>
+                  <h3>{p.title}</h3>
+                  <div className="work-card-shot">
+                    <img src={p.image} alt={p.title} loading="lazy" />
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Dot Indicators */}
-          <div className="carousel-dots">
-            {projects.map((_, index) => (
-              <button
-                key={index}
-                className={`carousel-dot ${index === currentIndex ? "carousel-dot-active" : ""
-                  }`}
-                onClick={() => goToSlide(index)}
-                aria-label={`Go to project ${index + 1}`}
-                data-cursor="disable"
-              />
+                <div className="work-card-bottom">
+                  <div className="work-card-tags">
+                    {p.tags.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                  <a
+                    className="work-card-btn"
+                    href={p.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor="disable"
+                  >
+                    View on itch.io <MdArrowOutward />
+                  </a>
+                </div>
+              </article>
             ))}
           </div>
         </div>

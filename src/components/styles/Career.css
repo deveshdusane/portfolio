@@ -8,8 +8,8 @@
   opacity: 1;
   height: auto;
   margin: auto;
-  margin-bottom: 250px;
-  padding: 120px 0px;
+  margin-bottom: 200px;
+  padding: 100px 0px;
 }
 
 .career-section h2 {
@@ -22,123 +22,260 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  margin-top: 50px;
-  margin-bottom: 90px;
+  margin-top: 30px;
+  margin-bottom: 60px;
 }
-
-.career-section h2>span {
+.career-section h2 > span {
   font-family: "Geist", sans-serif;
   font-weight: 300;
 }
 
-.career-info {
+/* ===== Map panel ===== */
+.career-map {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  margin: 0px auto;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 50px 34px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(
+      640px circle at 12% 8%,
+      rgba(45, 212, 191, 0.1),
+      transparent 60%
+    ),
+    radial-gradient(
+      640px circle at 88% 94%,
+      rgba(192, 132, 252, 0.1),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #0b101a, #0a0e17);
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.55),
+    0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
 }
-
-.career-info-box {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 50px;
-}
-
-.career-info-box p {
-  width: 40%;
-  font-size: 18px;
-  font-weight: 300;
-  margin: 0;
-}
-
-.career-info-in {
-  display: flex;
-  width: 40%;
-  justify-content: space-between;
-  gap: 50px;
-}
-
-.career-info h3 {
-  font-size: 48px;
-  margin: 0;
-  font-weight: 500;
-  line-height: 45px;
-}
-
-.career-info h4 {
-  font-size: 33px;
-  line-height: 30px;
-  letter-spacing: 0.8px;
-  font-weight: 500;
-  margin: 0;
-}
-
-.career-info h5 {
-  font-weight: 400;
-  letter-spacing: 0.7px;
-  font-size: 20px;
-  text-transform: capitalize;
-  margin: 10px 0px;
-  color: var(--accentColor);
-}
-
-.career-timeline {
+/* map grid texture, faded toward edges */
+.career-map::before {
+  content: "";
   position: absolute;
-  top: -50px;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    #000 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 100%);
+  pointer-events: none;
+}
+
+.quest {
+  position: relative;
+  z-index: 1;
+}
+
+/* dotted travel route + glowing marker that runs along it */
+.quest-route {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
   left: 50%;
   transform: translateX(-50%);
-  width: 3px;
-  height: 100%;
-  background-image: linear-gradient(to top,
-      #14b8a6 20%,
-      var(--accentColor) 50%,
-      transparent 95%);
-  max-height: 0%;
+  width: 0;
+  border-left: 3px dotted rgba(255, 255, 255, 0.22);
 }
-
-.career-dot {
+.quest-route-pulse {
   position: absolute;
-  bottom: 0;
   left: 50%;
-  transform: translate(-50%, 50%);
-  background-color: #14b8a6;
-  width: 10px;
-  height: 10px;
-  border-radius: 50px;
-  box-shadow: 0px 0px 5px 2px #67e8f9, 0px 0px 15px 8px #5eead4,
-    0px 0px 110px 20px #a5f3fc;
-  animation: timeline 0.8s linear infinite forwards;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #5eead4;
+  box-shadow: 0 0 8px 2px #67e8f9, 0 0 20px 6px rgba(94, 234, 212, 0.5);
+  animation: questTravel 5s ease-in-out infinite;
 }
-
-@keyframes timeline {
-
-  10%,
-  20%,
-  50%,
-  70%,
-  90% {
-    box-shadow: 0px 0px 5px 2px #67e8f9;
-  }
-
-  10%,
-  30%,
-  0%,
-  100%,
-  64%,
-  80% {
-    box-shadow: 0px 0px 5px 2px #67e8f9, 0px 0px 15px 5px #5eead4,
-      0px 0px 110px 20px #a5f3fc;
-  }
-}
-
-@keyframes timeline2 {
+@keyframes questTravel {
   0% {
-    box-shadow: 0px 0px 5px 2px #67e8f9;
+    top: 0;
+    opacity: 0;
   }
-
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
   100% {
-    box-shadow: 0px 0px 5px 2px #67e8f9, 0px 0px 15px 5px #5eead4,
-      0px 0px 110px 20px #a5f3fc;
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* one milestone row */
+.quest-level {
+  display: grid;
+  grid-template-columns: 1fr 92px 1fr;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.quest-level:last-child {
+  margin-bottom: 0;
+}
+
+/* location pin / node */
+.quest-node {
+  grid-column: 2;
+  justify-self: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 3;
+  color: var(--accent);
+  background: radial-gradient(circle at 32% 26%, #1b2433, #0b0f18 75%);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 6px #0a0e17, 0 0 20px -4px var(--accent),
+    0 10px 22px rgba(0, 0, 0, 0.55), inset 0 2px 7px rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.quest-node:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+.quest-node-icon {
+  font-size: 26px;
+  display: grid;
+  place-items: center;
+}
+.quest-node-lvl {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.quest-node-ring {
+  display: none;
+}
+.quest-level.current .quest-node-ring {
+  display: block;
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: questPulse 2s ease-out infinite;
+}
+@keyframes questPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* info card beside the pin */
+.quest-card {
+  position: relative;
+  padding: 14px 17px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #161d2c 0%, #0d121c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.quest-level.left .quest-card {
+  grid-column: 1;
+  text-align: right;
+}
+.quest-level.right .quest-card {
+  grid-column: 3;
+  text-align: left;
+}
+.quest-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 34px -16px rgba(0, 0, 0, 0.8), 0 0 22px -10px var(--accent);
+}
+/* connector from card to pin */
+.quest-card::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  width: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+.quest-level.left .quest-card::before {
+  right: -24px;
+  background: linear-gradient(270deg, var(--accent), transparent);
+}
+.quest-level.right .quest-card::before {
+  left: -24px;
+}
+
+.quest-year {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  margin-bottom: 9px;
+}
+.quest-card h4 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff;
+}
+.quest-card h5 {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: var(--accent);
+}
+.quest-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-weight: 300;
+  color: #aab2bf;
+}
+.quest-current {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  animation: questBlink 1.6s ease-in-out infinite;
+}
+@keyframes questBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
   }
 }
 
@@ -147,32 +284,8 @@
     font-size: 50px;
     line-height: 50px;
   }
-
-  .career-info h4 {
-    font-size: 22px;
-    line-height: 24px;
-    width: 180px;
-  }
-
-  .career-info h5 {
+  .quest-card h4 {
     font-size: 17px;
-  }
-
-  .career-info h3 {
-    font-size: 40px;
-  }
-
-  .career-info-box p {
-    font-size: 14px;
-  }
-
-  .career-info-in {
-    width: 45%;
-    gap: 20px;
-  }
-
-  .career-info-box p {
-    width: 45%;
   }
 }
 
@@ -185,58 +298,54 @@
   }
 }
 
+/* single-lane on small screens */
 @media only screen and (max-width: 900px) {
-  .career-info-box {
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 70px;
+  .career-map {
+    padding: 36px 18px;
   }
-
-  .career-info-in,
-  .career-info-box p {
-    width: 100%;
-    padding-left: 10%;
-    box-sizing: border-box;
-  }
-
-  .career-timeline {
-    left: 0%;
-  }
-
   .career-container {
     width: calc(100% - 25px);
+  }
+  .quest-route {
+    left: 34px;
+  }
+  .quest-level {
+    grid-template-columns: 56px 1fr;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .quest-node {
+    grid-column: 1 !important;
+    width: 56px;
+    height: 56px;
+  }
+  .quest-node-icon {
+    font-size: 21px;
+  }
+  .quest-level.left .quest-card,
+  .quest-level.right .quest-card {
+    grid-column: 2 !important;
+    text-align: left;
+  }
+  .quest-level.left .quest-card::before,
+  .quest-level.right .quest-card::before {
+    left: -16px;
+    right: auto;
+    width: 16px;
+    background: linear-gradient(90deg, var(--accent), transparent);
   }
 }
 
 @media only screen and (max-width: 600px) {
-  .career-info {
-    margin: 0;
-  }
-
   .career-section h2 {
     width: 100%;
     font-size: 45px;
     line-height: 45px;
     margin-top: 0px;
   }
-
-  .career-info-in {
-    gap: 0px;
-  }
-
-  .career-info h3 {
-    font-size: 33px;
-  }
-
-  .career-info-in,
-  .career-info-box p {
-    padding-left: 5%;
-  }
-
   .career-section {
     padding-top: 90px;
     margin-top: -70px;
-
     align-items: start;
     place-items: inherit;
     justify-content: left;

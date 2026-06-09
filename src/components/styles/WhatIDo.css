@@ -19,226 +19,262 @@
   z-index: 9;
 }
 .what-box h2 {
-  font-size: calc(4vw + 25px);
-  line-height: calc(4vw + 20px);
-  font-weight: 600;
-  margin-right: 10%;
-  margin-bottom: 100px;
+  font-size: clamp(58px, 7vw, 112px);
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-right: 26%;
+  margin-bottom: 70px;
+  color: #f2f5f9;
+  text-shadow: 0 2px 0 #11161f, 0 4px 18px rgba(0, 0, 0, 0.5);
+  animation: widTitleFloat 5.5s ease-in-out infinite;
 }
-
-.hat-h2 {
-  font-style: italic;
+.what-box h2 > div {
+  margin-top: 0.06em;
 }
 .do-h2 {
   color: var(--accentColor);
+  -webkit-text-fill-color: var(--accentColor);
+  animation: widDoGlow 2.6s ease-in-out infinite;
 }
+@keyframes widTitleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes widDoGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px rgba(94, 234, 212, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(94, 234, 212, 0.85));
+  }
+}
+
+/* revealed by the monitor cinematic (display none -> flex) */
 .what-box-in {
   flex-direction: column;
-  height: 500px;
+  gap: 14px;
+  width: 470px;
   margin-left: 200px;
   position: relative;
   display: none;
 }
-.what-content {
-  width: 450px;
-  height: 33%;
-  min-height: 50%;
-  transition: 0.5s;
-  /* border: 0.5px dashed rgba(255, 255, 255, 0.3); */
-  position: relative;
-  padding: 50px;
-  box-sizing: border-box;
-}
 
-.what-noTouch:hover,
-.what-content-active {
-  min-height: 67%;
-  padding: 40px 50px;
-}
-
-.what-noTouch:hover ~ .what-content,
-.what-box-in:hover .what-noTouch:not(:hover),
-.what-content.what-sibling {
-  min-height: 33%;
-  padding: 10px 50px;
-}
-.what-content h3 {
-  font-size: 35px;
-  letter-spacing: 1px;
-  margin: 0;
-}
-.what-content p {
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 200;
-  letter-spacing: 0.7px;
-}
-.what-content h4 {
-  font-weight: 300;
-  letter-spacing: 1px;
-  margin: 0px;
-  font-size: 14px;
-  opacity: 0.3;
-}
-.what-content-in {
-  opacity: 0;
-  animation: whatFlicker 0.5s 1 forwards;
-  animation-delay: 1s;
-}
-@keyframes whatFlicker {
-  0%,
-  25%,
-  35%,
-  60% {
-    opacity: 0;
-  }
-
-  30%,
-  50%,
-  40%,
-  100% {
-    opacity: 1;
-  }
-}
-.what-content::before,
-.what-corner::before,
-.what-content::after,
-.what-corner::after {
-  content: "";
-  width: 10px;
-  height: 10px;
-  position: absolute;
-  border: 4px solid #fff;
-  opacity: 0;
-  animation: whatCorners 0.2s 1 forwards;
-  animation-delay: 0.5s;
-}
-@keyframes whatCorners {
-  100% {
-    opacity: 1;
-  }
-}
-.what-content::before {
-  top: -2px;
-  left: -2px;
-  border-right: none;
-  border-bottom: none;
-}
-.what-corner::before {
-  top: -2px;
-  right: -2px;
-  border-left: none;
-  border-bottom: none;
-}
-.what-content::after {
-  bottom: -2px;
-  left: -2px;
-  border-top: none;
-  border-right: none;
-}
-.what-corner::after {
-  bottom: -2px;
-  right: -2px;
-  border-left: none;
-  border-top: none;
-}
-.what-arrow {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  width: 25px;
-  height: 25px;
-  border: 1px solid #fff;
-}
-.what-arrow::before {
-  content: "";
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-45deg);
-  border-left: 1px solid #fff;
-  border-bottom: 1px solid #fff;
-  transition: 0.5s;
-  width: 10px;
-  height: 10px;
-}
-.what-noTouch:hover .what-arrow::before,
-.what-content-active .what-arrow::before {
-  transform: translate(-50%, -20%) rotate(-225deg);
-}
-.what-border1 {
-  position: absolute;
-  top: 0;
-  width: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  height: 100%;
-  transition: 0.5s;
-  max-width: 0%;
-  overflow: hidden;
-  opacity: 0.8;
-  animation: whatBorders 1.2s 1 forwards;
-}
-.what-border1 svg {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 450px;
-}
-.what-border2 {
-  position: absolute;
-  top: 50%;
-  width: 100%;
-  left: 0;
-  transform: translateY(-50%);
-  height: 100%;
-  max-height: 0%;
-  overflow: hidden;
-  transition: 0.5s;
-  opacity: 0.8;
-  animation: whatBorders 1.2s 1 forwards;
-}
-.what-border2 svg {
-  height: 500px;
-  top: 50%;
-  transform: translateY(-50%);
-  position: absolute;
-}
-.what-content-in {
-  height: 100%;
-  overflow: hidden;
-}
-.what-content-in h5 {
-  font-weight: 300;
-  opacity: 0.5;
-  font-size: 12px;
-  letter-spacing: 1px;
-  font-family: "Geist", sans-serif;
-  margin-bottom: 5px;
-}
-@keyframes whatBorders {
-  80% {
-    opacity: 0.8;
-  }
-  100% {
-    max-height: 100%;
-    max-width: 100%;
-    opacity: 0.2;
-  }
-}
-.what-content-flex {
+/* ---------- Service cards ---------- */
+.wid-card {
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.14);
   display: flex;
-  gap: 5px;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #131a28 0%, #0c111b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.wid-card--arch {
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+}
+.wid-card--ai {
+  --accent: #c084fc;
+  --accent-soft: rgba(192, 132, 252, 0.14);
+}
+.wid-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  opacity: 0.7;
+  box-shadow: 0 0 16px var(--accent);
+}
+.wid-card:hover {
+  transform: translateX(6px);
+  border-color: var(--accent-soft);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.8),
+    0 0 22px -8px var(--accent);
+}
+
+.wid-text {
+  flex: 1;
+  min-width: 0;
+}
+.wid-sub {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.85;
+}
+.wid-title {
+  margin: 0 0 7px;
+  font-size: 19px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #fff;
+}
+.wid-desc {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+  color: #aab2bf;
+}
+.wid-tags {
+  display: flex;
   flex-wrap: wrap;
+  gap: 6px;
 }
-.what-tags {
-  font-size: 13px;
-  font-weight: 400;
-  padding: 2px 7px;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid #ffffff50;
-  border-radius: 30px;
+.wid-tags span {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #d3d9e2;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: 0.25s;
 }
+.wid-card:hover .wid-tags span {
+  border-color: var(--accent-soft);
+}
+
+/* ---------- Animated themed visual ---------- */
+.wid-visual {
+  position: relative;
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+}
+.wid-visual::after {
+  /* soft accent glow */
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+  filter: blur(6px);
+}
+.wid-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 30px;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  animation: widBob 2.6s ease-in-out infinite;
+}
+@keyframes widBob {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+/* rotating rings — blueprint feel */
+.wid-orbit {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  animation: widSpin 9s linear infinite;
+}
+.wid-orbit2 {
+  inset: 18px;
+  border-style: solid;
+  border-color: var(--accent-soft);
+  animation: widSpin 6s linear infinite reverse;
+}
+@keyframes widSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* architecture: square, structural rings */
+.wid-card--arch .wid-orbit {
+  border-radius: 6px;
+}
+.wid-card--arch .wid-orbit2 {
+  border-radius: 4px;
+}
+
+/* sparks — game pixels / build blocks / neural nodes */
+.wid-spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  opacity: 0;
+}
+.s1 {
+  left: 14px;
+  top: 20px;
+  animation: widFloat 2.4s ease-in-out infinite;
+}
+.s2 {
+  right: 14px;
+  top: 30px;
+  animation: widFloat 2.4s ease-in-out 0.8s infinite;
+}
+.s3 {
+  left: 30px;
+  bottom: 14px;
+  animation: widFloat 2.4s ease-in-out 1.6s infinite;
+}
+@keyframes widFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(1);
+  }
+}
+/* game pixels stay square; ai nodes are round + pulse */
+.wid-card--ai .wid-spark {
+  border-radius: 50%;
+  animation-name: widPulse;
+}
+@keyframes widPulse {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
 @media only screen and (max-width: 1600px) {
   .what-box h2 {
     margin-right: 18%;
@@ -249,68 +285,29 @@
     margin-right: 20%;
   }
   .what-box-in {
-    height: 400px;
+    margin-left: 50px;
+    width: 420px;
   }
-  .what-content h3 {
-    font-size: 28px;
+  .wid-title {
+    font-size: 17px;
   }
-  .what-content {
-    padding: 30px;
-    width: 400px;
-  }
-  .what-content p {
-    font-size: 13px;
-  }
-  .what-noTouch:hover,
-  .what-content-active {
-    padding: 20px 30px;
-  }
-
-  .what-noTouch:hover ~ .what-content,
-  .what-box-in:hover .what-noTouch:not(:hover),
-  .what-content.what-sibling {
-    padding: 10px 30px;
-  }
-  .what-tags {
+  .wid-desc {
     font-size: 12px;
   }
-}
-@media only screen and (max-width: 1400px) {
-  .what-box-in {
-    margin-left: 50px;
-  }
-  .what-content {
-    width: 380px;
+  .wid-visual {
+    width: 74px;
+    height: 74px;
   }
 }
 @media only screen and (max-width: 1024px) {
   .whatIDO {
     height: auto;
-    padding: 50px 0px;
-    padding-bottom: 50px;
+    padding: 50px 0;
   }
   .what-box-in {
-    height: 500px;
     margin-left: -50px;
-  }
-  .what-content {
-    padding: 50px;
     width: 500px;
-  }
-  .what-content p {
-    font-size: 14px;
-  }
-  .what-noTouch:hover,
-  .what-content-active {
-    min-height: 67%;
-    padding: 50px;
-  }
-
-  .what-noTouch:hover ~ .what-content,
-  .what-box-in:hover .what-noTouch:not(:hover),
-  .what-content.what-sibling {
-    min-height: 33%;
-    padding: 10px 50px;
+    max-width: 100%;
   }
 }
 @media only screen and (max-width: 900px) {
@@ -325,53 +322,14 @@
   .what-box:first-child {
     justify-content: left;
   }
-  .what-box:last-child {
-    height: 500px;
-  }
   .what-box {
     width: 500px;
     max-width: calc(100% - 50px);
     margin: auto;
   }
-  .what-content {
-    width: 100%;
-  }
   .what-box-in {
-    margin-left: 0px;
-    height: 450px;
-  }
-  .what-content h5,
-  .what-content-flex {
-    opacity: 0;
-    transition: 0.3s;
-  }
-  .what-noTouch:hover h5,
-  .what-content-active h5,
-  .what-noTouch:hover .what-content-flex,
-  .what-content-active .what-content-flex {
-    opacity: 1;
-  }
-  .what-content {
-    padding: 30px;
-  }
-  .what-content p {
-    font-size: 11px;
-  }
-  .what-noTouch:hover,
-  .what-content-active {
-    padding: 10px 30px;
-  }
-  .what-tags {
-    font-size: 11px;
-  }
-
-  .what-noTouch:hover ~ .what-content,
-  .what-box-in:hover .what-noTouch:not(:hover),
-  .what-content.what-sibling {
-    padding: 5px 30px;
-  }
-  .what-content h3 {
-    font-size: 25px;
+    margin-left: 0;
+    width: 100%;
   }
 }
 @media only screen and (max-width: 550px) {
@@ -383,6 +341,17 @@
   .what-box {
     max-width: calc(100% - 25px);
     margin: 0;
+  }
+  .wid-card {
+    gap: 12px;
+    padding: 14px;
+  }
+  .wid-visual {
+    width: 64px;
+    height: 64px;
+  }
+  .wid-icon {
+    font-size: 24px;
   }
 }
 @media only screen and (min-width: 1950px) {
